@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raymond Correa Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap">
+<style>
+/* VOICE work: an engineer's portfolio read by recruiters and hiring managers
+   IDEA a bound set of scientific plates: each project is a numbered plate with measured results
+   PICTURE a skills-by-project matrix that shows range at a glance, then the bitcell layout as Plate 1
+   COLOUR white ground, ink #10131a, carmine #c1121f for results, prussian #0b4f8a for links and rules
+   TYPE Literata display + Literata text
+   LAYOUT laptop: name and lede over a full-width matrix; phone: name, lede, scrollable matrix */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf1);--mute:light-dark(#4a5260,#a3acba);--rule:light-dark(#d9dde4,#2a3140);--car:light-dark(#c1121f,#ff6b6b);--pru:light-dark(#0b4f8a,#7fb2ea);--panel:light-dark(#f4f6f9,#161b23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--pru)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:68ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:10px max(5vw,16px)}
+.nav b{font-size:17px;margin-right:auto}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0}
+.nav a:hover{color:var(--pru)}
+@media(max-width:600px){.nav .links{display:flex;overflow-x:auto;gap:18px;width:100%}.nav .links a{flex:none}}
+</style>
+<nav class="nav"><div class="wrap">
+  <b>Raymond Correa</b>
+  <span class="links" style="display:contents">
+  <a href="#sram">SRAM</a>
+  <a href="#trojan">Trojan ML</a>
+  <a href="#rowhammer">Rowhammer</a>
+  <a href="#llm">LLM graphs</a>
+  <a href="#dms">Data systems</a>
+  <a href="#contact">Contact</a>
+  </span>
+</div></nav>
+
+<style>
+.hero{border-bottom:3px solid var(--ink)}
+.hero h1{font-size:clamp(38px,5.2vw,58px);margin-bottom:12px}
+.hero .edu{font-size:17px;margin:0 0 6px}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:62ch;margin-bottom:28px}
+.mx{width:100%;border-collapse:collapse;font-size:15px}
+.mx th,.mx td{border-bottom:1px solid var(--rule);padding:9px 8px;text-align:center}
+.mx thead th{border-bottom:2px solid var(--ink);vertical-align:bottom;font-weight:600;line-height:1.25}
+.mx thead a{color:var(--ink);text-decoration:none;display:block}
+.mx thead a:hover{color:var(--pru)}
+.mx thead small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.mx th[scope=row]{text-align:left;font-weight:600;white-space:nowrap}
+.mx td i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--car)}
+.mx td i.o{background:none;border:2px solid var(--pru)}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--car);margin-right:6px;vertical-align:-1px}
+.key i.o{background:none;border:2px solid var(--pru)}
+.cw{margin:22px 0 0;display:grid;gap:8px;font-size:15.5px}
+.cw div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px}
+.cw dt{font-weight:700}
+.cw dd{margin:0;color:var(--mute)}
+@media(max-width:600px){.cw div{grid-template-columns:minmax(0,1fr);gap:0}.mx{font-size:13px}.mx th,.mx td{padding:7px 5px}}
+</style>
+<header class="band hero"><div class="wrap">
+  <h1>Raymond Correa</h1>
+  <p class="edu"><strong>M.S. in Electrical and Computer Engineering</strong>, University of Florida</p>
+  <p class="lede">I work across the stack: transistor-level circuit design and layout, hardware security, machine learning, LLM evaluation, and the information systems businesses run on. Five projects, each with measured results.</p>
+  <div class="scroll">
+  <table class="mx">
+    <thead><tr><th scope="col" style="text-align:left">Skill</th>
+      <th scope="col"><a href="#sram">SRAM array<small>VLSI design</small></a></th>
+      <th scope="col"><a href="#trojan">Trojan detection<small>ML + security</small></a></th>
+      <th scope="col"><a href="#rowhammer">Rowhammer<small>Paper study</small></a></th>
+      <th scope="col"><a href="#llm">LLM graph reasoning<small>AI evaluation</small></a></th>
+      <th scope="col"><a href="#dms">Dealer DMS<small>Data systems</small></a></th></tr></thead>
+    <tbody id="mxb"></tbody>
+  </table>
+  </div>
+  <div class="key"><span><i></i>core of the project</span><span><i class="o"></i>also used</span></div>
+  <dl class="cw">
+    <div><dt>Coursework</dt><dd>EEE 5322 VLSI Circuits and Technology I · EEE 5716 Introduction to Hardware Security and Trust · EEL 6878 Modeling and Artificial Intelligence · EIN 5117 Management Information Systems</dd></div>
+    <div><dt>Tools</dt><dd>Cadence (Virtuoso, Layout XL, Spectre, Assura) · SKILL · Python · NetworkX · LLM APIs · Git · LaTeX</dd></div>
+  </dl>
+</div></header>
+
+<style>
+.proj{border-bottom:1px solid var(--rule)}
+.plno{font-size:15px;color:var(--car);font-weight:600;margin-bottom:6px}
+.meta{color:var(--mute);font-size:15px;margin:10px 0 22px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:8px 0 28px}
+.figs div{padding:14px 16px 14px 0}
+.figs div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.num{font-size:clamp(28px,3.2vw,38px);font-weight:700;color:var(--car);line-height:1.1;white-space:nowrap}
+.figs small{display:block;font-size:14px;color:var(--mute);line-height:1.35;margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.two h3{margin:0 0 10px}
+.two figure,.shots figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);padding-top:6px}
+ul.did{margin:0 0 1em;padding-left:1.1em}
+ul.did li{margin-bottom:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:28px}
+.shots .wide{grid-column:1/-1}
+.shots img,.two img{border:1px solid var(--rule)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1em;padding:0;list-style:none}
+.tags li{font-size:14px;border:1px solid var(--rule);background:var(--panel);padding:3px 10px;border-radius:3px}
+.calls{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.calls li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.calls li span{color:var(--car);font-weight:700}
+.calls strong{display:block}
+.plate{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:28px}
+.plate img{background:#000}
+@media(max-width:760px){.two,.shots,.plate{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band proj" id="sram"><div class="wrap">
+  <div class="plno">Plate 1 · Hardware design</div>
+  <h2>4×6 SRAM array in 45 nm CMOS</h2>
+  <p class="meta">EEE 5322 VLSI Circuits and Technology I · University of Florida · Fall 2026 · team of four</p>
+  <div class="figs">
+    <div><div class="num">177 mV</div><small>read disturb on the stored 0, well under the 0.55 V trip point</small></div>
+    <div><div class="num">365 ps</div><small>bit-line precharge recovery to 90% of VDD</small></div>
+    <div><div class="num">5.27 µm²</div><small>bitcell area, width matched to the precharge cell</small></div>
+    <div><div class="num">0 / match</div><small>DRC errors and LVS result on my cells</small></div>
+  </div>
+  <div class="plate">
+    <figure style="margin:0"><img src="img/bitcell_layout.jpg" alt="Layout of the 6T SRAM bitcell in Cadence Virtuoso" width="943" height="726"><figcaption>6T SRAM bitcell layout in GPDK045. DRC clean, LVS match.</figcaption></figure>
+    <ol class="calls">
+      <li><span>1</span><div><strong>VDD rail and n-well tap</strong>Metal1 rail along the top edge, shared when rows are mirrored.</div></li>
+      <li><span>2</span><div><strong>Cross-coupled inverters</strong>Pull-ups 120 nm, pull-downs 240 nm for a 2:1 cell ratio.</div></li>
+      <li><span>3</span><div><strong>Word line on Metal2</strong>Full cell width so cells tile into rows.</div></li>
+      <li><span>4</span><div><strong>Bit lines on Metal3</strong>BL and BLB on the cell edges, continuous through each column.</div></li>
+    </ol>
+  </div>
+  <div class="two">
+    <div>
+      <h3>The project</h3>
+      <p>A 24-bit static RAM: a 4×6 array of 6T cells with precharge, row and column decoders, a sense amplifier and clocked read/write control, taken from transistor sizing through simulation to verified layout.</p>
+      <h3>My part: memory cell and precharge</h3>
+      <ul class="did">
+        <li>Sized the 6T bitcell for a 2:1 cell ratio and 1:1 pull-up ratio, and verified write and non-destructive read in Spectre.</li>
+        <li>Built testbenches for the bitcell and the bit-line precharge and measured read disturb and recovery time.</li>
+        <li>Drew both layouts on a shared layer plan so they tile, then took each from first DRC run to zero errors and an LVS match.</li>
+        <li>Automated routing and DRC fixes with SKILL scripts, and caught a storage-node to bit-line short before it reached LVS.</li>
+      </ul>
+      <ul class="tags"><li>Cadence</li><li>Virtuoso</li><li>Layout XL</li><li>Spectre / ADE</li><li>Assura DRC and LVS</li><li>SKILL</li><li>Git</li><li>LaTeX</li></ul>
+    </div>
+    <figure><img src="img/bitcell_schematic.jpg" alt="6T bitcell schematic with transistor sizes" width="1099" height="895" loading="lazy"><figcaption>Bitcell schematic: pull-downs 240 nm, access and pull-ups 120 nm.</figcaption></figure>
+  </div>
+  <div class="shots">
+    <figure class="wide"><img src="img/bitcell_sim.jpg" alt="Bitcell simulation waveforms with markers at the 177 mV read disturb" width="1400" height="647" loading="lazy"><figcaption>Write 1, read, write 0, read. Markers show the 177 mV read disturb at 30.6 ns and 70.6 ns.</figcaption></figure>
+    <figure><img src="img/precharge_sim.jpg" alt="Precharge testbench waveforms with a 365 ps delta marker" width="1400" height="701" loading="lazy"><figcaption>Precharge recovery: 365 ps from CLK2 at 50% to BL at 90%.</figcaption></figure>
+    <figure><img src="img/precharge_layout.jpg" alt="Precharge cell layout" width="1045" height="768" loading="lazy"><figcaption>Precharge layout, 2.13 × 1.55 µm, bit lines aligned with the bitcell.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band proj" id="trojan"><div class="wrap">
+  <div class="plno">Plate 2 · Machine learning for hardware security</div>
+  <h2>Detecting hardware Trojans with on-chip sensors</h2>
+  <p class="meta">EEE 5716 Introduction to Hardware Security and Trust · University of Florida · Fall 2026 · team of three</p>
+  <div class="figs">
+    <div><div class="num">0.90–0.93</div><small>area under the ROC curve across all four detectors</small></div>
+    <div><div class="num">83–86%</div><small>Trojan measurements caught with 24 training chips</small></div>
+    <div><div class="num">5–8%</div><small>false positive rate at that operating point</small></div>
+    <div><div class="num">825</div><small>measurements: 33 chips × 25 conditions × 8 ring oscillators</small></div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>The project</h3>
+      <p>A Trojan that switches inside a chip draws extra current and slows nearby ring oscillators. We trained detectors on the frequencies of eight on-chip ring oscillators, in two settings: with labeled Trojan examples (support vector machine, random forest) and with only known-good chips (Mahalanobis distance, one-class SVM).</p>
+      <p>Thresholds were set by leave-one-chip-out cross-validation on training chips only, to avoid leakage, and results were averaged over 20 fixed splits for 6, 12 and 24 training chips.</p>
+      <h3>What we found</h3>
+      <p>Process variation is the real limit: chips differ by 8.6 MHz on average, while the weakest Trojan lowers the frequency by only 7 MHz, so the detection rate tracks the ratio of a Trojan's frequency drop to the chip-to-chip spread.</p>
+      <ul class="tags"><li>Python</li><li>scikit-learn</li><li>SVM</li><li>Random forest</li><li>Anomaly detection</li><li>Cross-validation</li></ul>
+    </div>
+    <figure><img src="img/trojan_roc.jpg" alt="ROC curves for the four detectors at 6, 12 and 24 training chips" width="991" height="962" loading="lazy"><figcaption>ROC curves for the four detectors at 6, 12 and 24 training chips.</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.rh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.rows{border:1px solid var(--rule);background:var(--panel);padding:18px}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.row b{font-weight:600}
+.cells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.cells span{aspect-ratio:1;border-radius:2px;background:var(--pru);opacity:.85}
+.cells span.f{background:var(--car);opacity:1}
+.row.ag .cells span{background:var(--ink);opacity:.9}
+@media(max-width:760px){.rh{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band proj" id="rowhammer"><div class="wrap">
+  <div class="plno">Plate 3 · Hardware security research</div>
+  <h2>Rowhammer: flipping DRAM bits without touching them</h2>
+  <p class="meta">EEE 5716 paper presentation on Kim et al., ISCA 2014 · University of Florida · Fall 2026 · team of three; I presented the results, mitigation and critique</p>
+  <div class="figs">
+    <div><div class="num">110 / 129</div><small>DDR3 modules in the study with disturbance errors</small></div>
+    <div><div class="num">139K</div><small>row activations within 64 ms enough to flip a bit</small></div>
+    <div><div class="num">0.197%</div><small>average slowdown of the PARA mitigation</small></div>
+  </div>
+  <div class="rh">
+    <figure style="margin:0">
+      <div class="rows" role="img" aria-label="Three DRAM rows: the middle aggressor row is opened repeatedly, and bits in the two neighbouring victim rows flip">
+        <div class="row"><b>Row N−1</b><div class="cells" id="v1"></div></div>
+        <div class="row ag"><b>Row N</b><div class="cells" id="ag"></div></div>
+        <div class="row"><b>Row N+1</b><div class="cells" id="v2"></div></div>
+      </div>
+      <figcaption>Opening the aggressor row (dark) over and over drains charge from cells in the rows beside it; red cells have flipped from 1 to 0 before the next refresh.</figcaption>
+    </figure>
+    <div>
+      <h3>My part of the talk</h3>
+      <ul class="did">
+        <li>Explained where and how bits flip: a threshold of 139K–284K activations, victims mostly in adjacent rows, mostly 1→0, and multi-bit errors that SECDED ECC cannot correct.</li>
+        <li>Walked through the trade-offs of fixes and the paper's PARA scheme: refresh a neighbour with probability p = 0.001, for about 9.4 × 10⁻¹⁴ errors per year at 0.197% average slowdown.</li>
+        <li>Wrote the critical analysis: no end-to-end exploit shown, PARA evaluated only in simulation, and the physical cause left as a hypothesis.</li>
+      </ul>
+      <ul class="tags"><li>DRAM architecture</li><li>Threat modeling</li><li>Fault analysis</li><li>Technical presentation</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj" id="llm"><div class="wrap">
+  <div class="plno">Plate 4 · AI evaluation</div>
+  <h2>Can an LLM route cargo? Graph reasoning on logistics networks</h2>
+  <p class="meta">EEL 6878 Modeling and Artificial Intelligence · University of Florida · co-authored paper, team of two</p>
+  <div class="figs">
+    <div><div class="num">100%</div><small>fastest-path accuracy with edge-list encoding</small></div>
+    <div><div class="num">79%</div><small>the same task with adjacency-list encoding</small></div>
+    <div><div class="num">210</div><small>queries scored against exact NetworkX answers</small></div>
+    <div><div class="num">2×</div><small>worst outlier: a route costing over double the optimum</small></div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>The project</h3>
+      <p>We built a 25-node, 50-edge shipping network with travel time, cost and weather risk on every route, serialized it as an edge list, an adjacency list and natural-language incidence text, and asked Claude Sonnet 4.5 through its API about connectivity, fastest routes and cheapest routes. Encoding was the only variable; every answer was parsed and scored against Dijkstra's algorithm.</p>
+      <h3>What we found</h3>
+      <p>Encoding matters as much as the model: edge-list and incidence text clearly beat adjacency lists. The LLM was usually optimal, but its rare misses were large, so it works as a conversational interface for small networks and not yet as a single source of truth.</p>
+      <ul class="tags"><li>Python</li><li>NetworkX</li><li>LLM API</li><li>Prompt design</li><li>Benchmark design</li><li>IEEE paper</li></ul>
+    </div>
+    <figure><img src="img/llm_fastest.jpg" alt="Bar chart of fastest-path accuracy by graph encoding" width="1041" height="888" loading="lazy"><figcaption>Fastest-path accuracy by encoding: optimal cost (blue) and exact path match (orange).</figcaption></figure>
+  </div>
+  <div class="shots">
+    <figure class="wide"><img src="img/llm_network.jpg" alt="Synthetic North American logistics network with routes colored by weather risk" width="1400" height="695" loading="lazy"><figcaption>The synthetic network: 25 ports and hubs, routes colored by weather risk.</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.star{position:relative;min-height:360px;border:1px solid var(--rule);background:var(--panel)}
+.star svg{position:absolute;inset:0;width:100%;height:100%}
+.star text{font:14px Literata,Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.areas{columns:2 14em;gap:24px;padding:0;margin:0 0 1em;list-style:none}
+.areas li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+</style>
+<section class="band proj" id="dms"><div class="wrap">
+  <div class="plno">Plate 5 · Information systems</div>
+  <h2>Designing the data behind a car dealership</h2>
+  <p class="meta">EIN 5117 Management Information Systems · University of Florida · individual project · Tekion automotive dealer management system</p>
+  <div class="figs">
+    <div><div class="num">7</div><small>business subject areas mapped, from CRM to accounting</small></div>
+    <div><div class="num">3</div><small>star-schema warehouse models: sales, service, CRM</small></div>
+    <div><div class="num">4</div><small>dashboards and scorecards for managers, owners and OEMs</small></div>
+  </div>
+  <div class="two">
+    <figure><div class="star" id="star"></div><figcaption>Sales warehouse model: one fact table of sales events joined to the dimensions that describe them.</figcaption></figure>
+    <div>
+      <h3>The project</h3>
+      <p>I analyzed how a dealership running Tekion moves data between sales, service, parts, finance and accounting. Using the Basic Formal Ontology, lasting things (customers, vehicles, employees, repair orders) became warehouse dimensions, and events (leads, sales, repairs, payments) became fact tables.</p>
+      <ul class="areas"><li>Customer management</li><li>Sales and CRM</li><li>Inventory</li><li>Service operations</li><li>Finance and accounting</li><li>Employee performance</li><li>Vendor and OEM integration</li></ul>
+      <h3>Recommendations</h3>
+      <p>Build cross-department dashboards instead of siloed reports, police data quality at every integration, invest in adoption and training, and move toward predictive analytics for lead conversion, aging inventory and service retention.</p>
+      <ul class="tags"><li>Data warehousing</li><li>Dimensional modeling</li><li>Ontology (BFO)</li><li>Dashboard and KPI design</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.foot{background:var(--ink);color:var(--bg)}
+.foot h2{color:var(--bg)}
+.foot a{color:var(--bg)}
+.foot p{color:color-mix(in srgb,var(--bg) 80%,var(--ink))}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:17px;margin-top:8px}
+</style>
+<footer class="band foot" id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p style="margin-top:12px">Full reports, slides and design files are available on request.</p>
+  <div class="links">
+    <a href="mailto:correaraymondfl@outlook.com">correaraymondfl@outlook.com</a>
+    <a href="https://www.linkedin.com/in/raymond-c-miami-fl/">LinkedIn: raymond-c-miami-fl</a>
+    <a href="https://github.com/rcorreafl">github.com/rcorreafl</a>
+  </div>
+</div></footer>
+
+<script>
+{
+const P=['sram','trojan','rowhammer','llm','dms'];
+const M=[
+ ['Circuit design and simulation',{sram:2}],
+ ['Physical layout, DRC and LVS',{sram:2}],
+ ['Hardware security',{trojan:2,rowhammer:2}],
+ ['Machine learning',{trojan:2,llm:1}],
+ ['LLMs and graph algorithms',{llm:2}],
+ ['Experiment design and statistics',{trojan:2,llm:2,sram:1}],
+ ['Scripting and automation',{sram:1,trojan:1,llm:2}],
+ ['Data modeling and dashboards',{dms:2}],
+ ['Technical writing and presenting',{sram:1,trojan:1,rowhammer:2,llm:2,dms:1}]
+];
+document.getElementById('mxb').innerHTML=M.map(([s,m])=>'<tr><th scope="row">'+s+'</th>'+P.map(p=>'<td>'+(m[p]===2?'<i aria-label="core"></i>':m[p]===1?'<i class="o" aria-label="used"></i>':'')+'</td>').join('')+'</tr>').join('');
+
+let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+const row=(id,flip)=>{document.getElementById(id).innerHTML=Array.from({length:16},()=>'<span'+(flip&&r()<.22?' class="f"':'')+'></span>').join('')};
+row('v1',true);row('ag',false);row('v2',true);
+
+const box=document.getElementById('star');
+const s=document.createElementNS('http://www.w3.org/2000/svg','svg');box.appendChild(s);
+const dims=['Dealer','Customer','Vehicle','Employee','Time','Finance','Lead source','Marketing'];
+const draw=()=>{
+  const W=box.clientWidth,H=box.clientHeight,cx=W/2,cy=H/2,R=Math.min(W/2-60,H*0.38),fw=Math.min(150,W*0.34);
+  let g='';
+  dims.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/dims.length,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+    g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="var(--rule)" stroke-width="2"/>';
+    const w=Math.max(70,d.length*8+18);
+    g+='<rect x="'+(x-w/2)+'" y="'+(y-15)+'" width="'+w+'" height="30" rx="3" fill="var(--bg)" stroke="var(--pru)" stroke-width="1.5"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle">'+d+'</text>';});
+  g+='<rect x="'+(cx-fw/2)+'" y="'+(cy-24)+'" width="'+fw+'" height="48" rx="3" fill="var(--car)"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:700">Sales fact</text>';
+  s.innerHTML=g;};
+const ro=new ResizeObserver(draw);ro.observe(box);
+}
+</script>
+</body>
+</html>
